@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>颐和园雪景动画</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: #000;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background {
+            width: 100%;
+            height: 100%;
+            background: url('C:/Users/嘟嘟老爺XJ/Desktop/OIP-C.jpg') center/cover;
+            position: absolute;
+            animation: zoomPan 120s ease-in-out infinite;
+        }
+
+        @keyframes zoomPan {
+            0%, 100% {
+                transform: scale(1) translate(0, 0);
+            }
+            25% {
+                transform: scale(1.1) translate(-2%, -1%);
+            }
+            50% {
+                transform: scale(1.2) translate(1%, -2%);
+            }
+            75% {
+                transform: scale(1.15) translate(-1%, 1%);
+            }
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.3) 0%,
+                rgba(0, 0, 0, 0.1) 50%,
+                rgba(0, 0, 0, 0.4) 100%
+            );
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 1rem;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            animation: titleFade 10s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes titleFade {
+            0%, 100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            20%, 80% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .subtitle {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            animation: subtitleFade 15s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes subtitleFade {
+            0%, 100% {
+                opacity: 0;
+            }
+            30%, 70% {
+                opacity: 1;
+            }
+        }
+
+        .info {
+            position: absolute;
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="background"></div>
+        <div class="overlay"></div>
+        <div class="title">颐和园雪景</div>
+        <div class="subtitle">2025年12月 北京初雪</div>
+        <div class="info">动画时长：2分钟 | 雪花飘落效果</div>
+    </div>
+
+    <script>
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            
+            const size = Math.random() * 20 + 10;
+            snowflake.style.fontSize = size + 'px';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            snowflake.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.querySelector('.container').appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, 15000);
+        }
+
+        setInterval(createSnowflake, 200);
+
+        for (let i = 0; i < 50; i++) {
+            setTimeout(createSnowflake, i * 100);
+        }
+
+        console.log('颐和园雪景动画已启动');
+        console.log('动画时长：2分钟（120秒）');
+    </script>
+</body>
+</html>
